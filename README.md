@@ -57,7 +57,7 @@ The frontend requests team-scoped rows. Database policies check the current auth
 
 ## Deployment
 
-The manually triggered workflow in .github/workflows/pages.yml verifies calculations, PostgreSQL policies, desktop/mobile browser tests and the production build before deploying dist. In an approved GitHub repository, select GitHub Actions as the Pages source. Supply the two public Vite values as repository variables for live mode. Leave them empty for a fictional demo. Set the Supabase redirect allowlist to the final URL. Publication requires founder approval.
+The pilot repository builds on pushes to main and on manual runs. The workflow verifies calculations, PostgreSQL policies and desktop/mobile browser tests before publishing dist. Select GitHub Actions as the repository’s Pages source. The pilot build uses its public project URL and publishable key. Other repositories must provide VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY as Actions variables for a manual deployment. Keep the Supabase site URL and redirect allowlist aligned with the published URL. Run tests/pilot-privacy.sql in the pilot SQL Editor to check the deployed database roles using temporary fixtures. The script rolls its changes back.
 
 Vite uses a relative base. The app uses in-page navigation and needs no server rewrite rules. Only the static build artifact is uploaded. Offline assets use a versioned cache. CSV exports and database dumps belong outside the deployment directory.
 
