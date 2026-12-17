@@ -41,4 +41,9 @@ export async function saveTeam(team: string, old: State, next: State) {
     const { error } = await client!.rpc('save_changes', { team, changes: [...deletions, ...writes] });
     if (error)
         throw error;
+    // Postgres normalizes session times and fills nullable athlete account IDs.
+    // Repetition values, attendance and notes already match their stored types.
+    const needsCanonicalRows = changes.some(change =>
+        change.table === 'athletes' || change.table === 'sessions');
+    return needsCanonicalRows ? loadTeam(team) : next;
 }

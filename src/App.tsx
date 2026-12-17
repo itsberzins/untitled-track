@@ -204,8 +204,7 @@ function Notebook({ initial, team, teams, choose, user }: {
                 const d = structuredClone(old);
                 change(d);
                 if (client) {
-                    await saveTeam(team.id, old, d);
-                    ref.current = await loadTeam(team.id);
+                    ref.current = await saveTeam(team.id, old, d);
                 }
                 else {
                     if (localStorage.getItem(localKey) !== JSON.stringify(old))
