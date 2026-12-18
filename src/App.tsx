@@ -223,7 +223,13 @@ function Notebook({ initial, team, teams, choose, user }: {
                 setPending(n => n - 1);
             }
         }
-        const write = () => !client && navigator.locks ? navigator.locks.request(localKey, run) : run();
+        const write = async (): Promise<void> => {
+            if (!client && navigator.locks) {
+                await navigator.locks.request(localKey, run);
+            } else {
+                await run();
+            }
+        };
         queue.current = queue.current.then(write, write);
         await queue.current;
         return ok;
