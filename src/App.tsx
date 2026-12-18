@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { readSignInLink } from './emailLink.ts';
 import { brand, words } from './config.ts';
 import { athleteView, dateKey, type State, type Session } from './model.ts';
 import { fictional } from './demo.ts';
@@ -23,6 +24,7 @@ async function signOut() {
 }
 function Auth() {
     const [message, setMessage] = useState('');
+    const [busy, setBusy] = useState(false);
     return <main className="auth panel">
     <Mark />
     <h1>
@@ -32,13 +34,42 @@ function Auth() {
     <form onSubmit={async (e) => {
             e.preventDefault();
             const email = String(new FormData(e.currentTarget).get('email'));
-            const { error } = await client!.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.href.split('#')[0] } });
-            setMessage(error?.message ?? 'Check your email for a sign-in link.');
+            setBusy(true);
+            try {
+                const { error } = await client!.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: false, emailRedirectTo: location.href.split('#')[0] } });
+                if (error) throw error;
+                setMessage('Email sent. On your phone, press and hold the link in the email, copy it, then return here.');
+            } catch (error) {
+                setMessage((error as Error).message);
+            } finally {
+                setBusy(false);
+            }
         }}>
     <Field label="Invited email address">
     <input type="email" name="email" required/>
     </Field>
-    <button className="primary">Send sign-in link</button>
+    <button className="primary" disabled={busy}>Send sign-in link</button>
+    </form>
+    <p>Using the Home Screen app? Press and hold the sign-in link in your email, choose Copy Link, then paste it below.</p>
+    <form onSubmit={async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        setBusy(true);
+        try {
+            const token = readSignInLink(String(new FormData(form).get('link')), import.meta.env.VITE_SUPABASE_URL);
+            const { error } = await client!.auth.verifyOtp({ token_hash: token, type: 'magiclink' });
+            if (error) throw error;
+            form.reset();
+        } catch (error) {
+            setMessage((error as Error).message);
+        } finally {
+            setBusy(false);
+        }
+    }}>
+    <Field label="Sign-in link from your email">
+    <input type="password" autoComplete="off" name="link" required />
+    </Field>
+    <button className="primary" disabled={busy}>Sign in on this device</button>
     </form>
     <p role="status">
     {message}
