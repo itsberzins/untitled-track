@@ -1,4 +1,4 @@
-# Untitled Track · 0.1
+# Triumph Athletics Club · 0.1
 
 A mobile-first training notebook for track and field. Coaches plan independent sessions, assign athletes and record individual repetitions. Athletes see their own schedule, feedback and performance history.
 

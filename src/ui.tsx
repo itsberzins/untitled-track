@@ -1,4 +1,4 @@
-import { locale } from './config.ts';
+import { brand, locale } from './config.ts';
 import React, { useEffect, useRef } from 'react';
 import { LayoutDashboard, CalendarDays, Users, Layers3, ChartNoAxesColumnIncreasing, Trophy, Settings2, Flag, Timer, MapPin, Plus, ChevronRight, ChevronLeft, ArrowUpRight, ArrowRight, Activity, Clock3, Check, Menu, X, Download, Sun, UserRound, NotebookPen, Copy, TrendingUp, SlidersHorizontal } from 'lucide-react';
 const icons = { Overview: LayoutDashboard, Calendar: CalendarDays, Athletes: Users, Groups: Layers3, Results: ChartNoAxesColumnIncreasing, Competitions: Trophy, Settings: Settings2, flag: Flag, timer: Timer, pin: MapPin, plus: Plus, next: ChevronRight, prev: ChevronLeft, external: ArrowUpRight, arrow: ArrowRight, activity: Activity, clock: Clock3, check: Check, menu: Menu, close: X, download: Download, sun: Sun, Profile: UserRound, Today: NotebookPen, 'My Results': ChartNoAxesColumnIncreasing, copy: Copy, trend: TrendingUp, filter: SlidersHorizontal };
@@ -10,11 +10,7 @@ export function Icon({ name, size = 18 }: {
     return <I size={size} strokeWidth={1.65} aria-hidden="true"/>;
 }
 export function Mark() {
-    return <span className="mark" aria-hidden="true">
-    <i />
-    <i />
-    <i />
-    </span>;
+    return <img className="mark" src="./triumph-logo.png" alt={brand.name} />;
 }
 export function Track({ tone = 0 }: {
     tone?: number;

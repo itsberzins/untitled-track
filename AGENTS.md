@@ -1,4 +1,4 @@
-# Untitled Track
+# Triumph Athletics Club
 
 The founder is the athlete and creative director. Build a modern training notebook for track and field coaches and athletes. Replace paper notebooks, scattered spreadsheets and group-chat plans. Keep the product focused on training. Exclude social feeds, advertising, tracking, readiness scoring and injury predictions.
 

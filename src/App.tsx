@@ -142,7 +142,7 @@ export function App() {
                 }}>Reload membership</button>}
         {client && user && <button onClick={() => signOut()}>Sign out</button>}
         </main>;
-    return <Notebook key={(user ?? 'demo') + team} initial={data} team={teams?.find(x => x.id === team) ?? { id: 'demo', name: 'Northline Athletics', role: 'coach' }} teams={teams ?? []} choose={id => {if(id !== team){setData(null);setTeam(id)}}} user={user ?? ''}/>;
+    return <Notebook key={(user ?? 'demo') + team} initial={data} team={teams?.find(x => x.id === team) ?? { id: 'demo', name: brand.name, role: 'coach' }} teams={teams ?? []} choose={id => {if(id !== team){setData(null);setTeam(id)}}} user={user ?? ''}/>;
 }
 function Notebook({ initial, team, teams, choose, user }: {
     initial: State;
@@ -254,7 +254,6 @@ function Notebook({ initial, team, teams, choose, user }: {
     <aside className={'sidebar ' + (mobile ? 'exposed' : '')}>
     <div className="wordmark">
     <Mark />
-    {brand.name}
     <button className="mobile-close" aria-label="Close navigation" onClick={() => setMobileMenu(false)}>
     <Icon name="close"/>
     </button>
@@ -301,7 +300,7 @@ function Notebook({ initial, team, teams, choose, user }: {
     <Icon name="flag" size={15}/>
     <span className="desktop-crumb">Workspace</span>
     <span className="mobile-brand">
-    {brand.name}
+    {brand.shortName}
     </span>
     <i>/</i>
     <b>

@@ -140,29 +140,16 @@ h4 {
   padding:0 9px
 }
 .mark {
-  width:32px;
-  height:29px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  transform:skew(-22deg)
+  display:block;
+  width:106px;
+  max-width:100%;
+  height:auto;
+  padding:4px;
+  border-radius:6px;
+  background:white
 }
-.mark i {
-  width:6px;
-  height:23px;
-  background:var(--lime);
-  display:block
-}
-.mark i:first-child {
-  height:12px;
-  align-self:flex-end;
-  margin-bottom:3px
-}
-.mark i:nth-child(2) {
-  height:18px;
-  align-self:flex-end;
-  margin-bottom:3px
+.auth .mark {
+  width:140px
 }
 .team {
   padding:14px 8px;
